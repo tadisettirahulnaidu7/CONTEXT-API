@@ -1,16 +1,40 @@
-# React + Vite
+# Context API Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app that demonstrates sharing a value between components with the React Context API. The app provides the name `Rahul` from `App` and reads it in `Profile`, which displays **Hello,Rahul**.
 
-Currently, two official plugins are available:
+## Requirements
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js 20.19+ or 22.12+
+- npm
 
-## React Compiler
+## Getting started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Install the dependencies and start the development server:
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Open the local URL printed by Vite in your browser.
+
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server with hot module replacement. |
+| `npm run build` | Create a production build in `dist/`. |
+| `npm run preview` | Preview the production build locally after running `npm run build`. |
+| `npm run lint` | Run ESLint. |
+
+## How Context is used
+
+1. `src/UserContext.jsx` creates and exports the context.
+2. `src/App.jsx` wraps `Profile` in `UserContext.Provider` and provides the name.
+3. `src/Profile.jsx` reads the value with `useContext(UserContext)`.
+
+This lets `Profile` access the provided name without receiving it as a prop.
+
+## Windows native-binding compatibility
+
+The project uses Vite 7 and maps the `rollup` dependency to `@rollup/wasm-node`. This avoids relying on Rollup's native Node binding, which may be blocked by Windows Application Control policies. The regular npm scripts above use this setup automatically.
